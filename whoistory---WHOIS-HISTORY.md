@@ -3,6 +3,8 @@ This repository contains some scripts that can be used as 'Maltego Local Transfo
 It aims to visualise relations between historical WHOIS objects and its attributes; it's just one more tool for security researchers and incident responder in their quest for attribution.
 
 # Prerequisites
+* Some experience with Maltego
+
 This code was tested with:
 * Python (version 2.7.10 on Mac OS X 10.13.6)
 * Maltego Classic (version 4.1.12.11480, and Java 1.8.0_131)
@@ -30,6 +32,8 @@ However, let me know if you've found bugs, have feature requests, or want to par
 _Assumption: you have installed a recent version of Python and Maltego Classic._
 
 ## 1. Create four **new entities** in Maltego Classic:
+The creation of Custom Entities is explained in the following section of the [Maltego User Guide](https://docs.paterva.com/en/user-guide/ribbon-menu/entities-tab/#creating-new-entities).
+
 **Historical WHOIS record**: representing a specific version of a historical WHOIS record. It must have the following format: `<object>,<version>`
 * The object itself has two different formats:
 * `<internet resource number>`
@@ -41,14 +45,37 @@ _Assumption: you have installed a recent version of Python and Maltego Classic._
 * “Historical WHOIS record” format examples: `193.0.0.0,3` , `organisation:ORG-RIEN1-RIPE,2`
 
 **Timestamp**: a free-form text field (string), representing the creation date/time of a historical WHOIS record for a specific object.
-* **Name**: `RIPENCC.Timestamp`
+* **Name**: `ripe.Timestamp`
 * “Timestamp” format example: `2014-11-07T14:14:55`
 
 **WHOIS Maintainer**: a free-form text field (string), representing the unique ID of the maintainer of a specific WHOIS object.
-* **Name**: `RIPENCC.WHOISMaintainer`
+* **Name**: `ripe.WHOISMaintainer`
 * “WHOIS Maintainer” format example: `MYCOMPANY-MNT`
 
 **WHOIS Handle**: a free-form text field (string), representing the unique ID of certain object attributes (admin-c, tech-c, abuse-c, notify) of a specific WHOIS object. These attributes are also referred to (in some cases) as: NIC handle.
-* **Name**: `RIPENCC.WHOISHandle`
+* **Name**: `ripe.WHOISHandle`
 * “WHOIS Handle” format example: `MYTECH-C`
 
+**NB**: you can choose your own unique names for these new entities. Additionally, you will have to find an icon for each of these for entities.
+
+## 2. Get the scripts for the transforms
+
+Download for the Basic Python Library for Local Transform offered by Paterva:
+[https://docs.paterva.com/media/downloads/MaltegoTransform-Python.zip](https://docs.paterva.com/media/downloads/MaltegoTransform-Python.zip)
+To extract: `MaltegoTransform.py`, which is also downloadable from the `whoistory` repository.
+
+From this repository, you will need at least:
+* `MaltegoTransform.py`
+* `GetHistoricalWHOISVersions.py`
+* `HistoricalWHOISVersionsToObjectAttributes.py`
+
+## 3. Get the scripts for the transforms
+The creation of Custom Entities is explained in the following section of the [Maltego User Guide](https://docs.paterva.com/en/user-guide/ribbon-menu/transforms-tab/#local-transforms)
+
+`**GetHistoricalWHOISVersions.py**`: this transform will get historical WHOIS records (only the version numbers) for the following RIPE Database objects:
+
+* **INETNUM**:      (IPv4 address information)
+* **INET6NUM**:     (IPv6 address information)
+* **AUT-NUM**:      (Autonomous System Number information)
+* **MNTNER**:       (Responsible maintainer of an object)
+* **ORGANISATION**: (Responsible organisation)
