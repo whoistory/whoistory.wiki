@@ -63,7 +63,7 @@ The creation of Custom Entities is explained in the following section of the [Ma
 Download for the Basic Python Library for Local Transform offered by Paterva:
 [https://docs.paterva.com/media/downloads/MaltegoTransform-Python.zip](https://docs.paterva.com/media/downloads/MaltegoTransform-Python.zip)
 
-To extract: `MaltegoTransform.py`, which is also downloadable from the `whoistory` repository.
+Extract: `MaltegoTransform.py`, _(not really needed, as it is also downloadable from the `whoistory` repository directly)_.
 
 From this repository, you will need at least:
 * `MaltegoTransform.py`
@@ -87,35 +87,38 @@ The creation of Local Transforms is explained in the following section of the [M
 
 Now create the following Local Transforms:
 
-**RIPE IP number to Historical WHOIS records**
+1.
+* **Local Transform**: `RIPE IP number to Historical WHOIS records`
 * **Input**: `IPv4 Address`
 * **Command line**: `<path to Python>` e.g. /usr/bin/python
 * **Command parameters**: `GetHistoricalWHOISVersions.py`
 * **Working Directory**: `<Maltego Local Transform directory>`
 
-**RIPE AS number to Historical WHOIS records**
-o	Input: AS
-o	Command line: <path to Python> e.g. /usr/bin/python
-o	Command parameters: GetHistoricalWHOISRecords.py AS
-o	Working Directory: <your working directory>
-•	RIPE WHOIS Organisation to Historical WHOIS records
-o	Input: WHOIS Organization
-o	Command line: <path to Python> e.g. /usr/bin/python
-o	Command parameters: GetHistoricalWHOISRecords.py ORG
-o	Working Directory: <your working directory>
-•	RIPE WHOIS Maintainer to Historical WHOIS records
-o	Input: WHOIS Maintainer (custom entity)
-o	Command line: <path to Python> e.g. /usr/bin/python
-o	Command parameters: GetHistoricalWHOISRecords.py MNT
-o	Working Directory: <your working directory>
-•	RIPE WHOIS Handle to Historical WHOIS records
-o	Input: WHOIS Handle (custom entity)
-o	Command line: <path to Python> e.g. /usr/bin/python
-o	Command parameters: GetHistoricalWHOISRecords.py MNT
-o	Working Directory: <your working directory>
-•	Historical WHOIS records to Objects [RIPE database only]
-o	Input: Historical WHOIS record (custom entity)
-o	Command line: <path to Python> e.g. /usr/bin/python
-o	Command parameters: HistoricalWHOISVersionsToObject.py
-o	Working Directory: <your working directory>
+2.
+* **Local Transform**: `RIPE AS number to Historical WHOIS records`
+* **Input**: `AS`
+* **Command line**: `<path to Python>` e.g. /usr/bin/python
+* **Command parameters**: `GetHistoricalWHOISVersions.py` **`AS`**
+* **Working Directory**: `<Maltego Local Transform directory>`
+
+3.
+* **Local Transform**: `RIPE WHOIS Organisation to Historical WHOIS records`
+* **Input**: `WHOIS Organization`
+* **Command line**: `<path to Python>` e.g. /usr/bin/python
+* **Command parameters**: `GetHistoricalWHOISVersions.py` **`ORG`**
+* **Working Directory**: `<Maltego Local Transform directory>`
+
+4.
+* **Local Transform**: `RIPE WHOIS Maintainer to Historical WHOIS records`
+* **Input**: `WHOIS Maintainer` _(this is one of the custom entities you've created)_
+* **Command line**: `<path to Python>` e.g. /usr/bin/python
+* **Command parameters**: `GetHistoricalWHOISVersions.py` **`MNT`**
+* **Working Directory**: `<Maltego Local Transform directory>`
+
+5.
+* **Local Transform**: `Historical WHOIS records to Objects [RIPE database only]`
+* **Input**: `Historical WHOIS record` _(this is one of the custom entities you've created)_
+* **Command line**: `<path to Python>` e.g. /usr/bin/python
+* **Command parameters**: `HistoricalWHOISVersionsToObjectAttributes.py`
+* **Working Directory**: `<Maltego Local Transform directory>`
 
