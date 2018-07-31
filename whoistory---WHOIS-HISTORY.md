@@ -62,6 +62,7 @@ The creation of Custom Entities is explained in the following section of the [Ma
 
 Download for the Basic Python Library for Local Transform offered by Paterva:
 [https://docs.paterva.com/media/downloads/MaltegoTransform-Python.zip](https://docs.paterva.com/media/downloads/MaltegoTransform-Python.zip)
+
 To extract: `MaltegoTransform.py`, which is also downloadable from the `whoistory` repository.
 
 From this repository, you will need at least:
@@ -74,7 +75,7 @@ Put these scripts in a dedicated directory for all your Maltego Local Transforms
 ## 3. Create the Local Transforms in Maltego Classic
 The creation of Local Transforms is explained in the following section of the [Maltego User Guide](https://docs.paterva.com/en/user-guide/ribbon-menu/transforms-tab/#local-transforms)
 
-`**GetHistoricalWHOISVersions.py**`: this script will get historical WHOIS records (only the version numbers) for the following RIPE Database objects:
+**`GetHistoricalWHOISVersions.py`**: this script will get historical WHOIS records (only the version numbers) for the following RIPE Database objects:
 
 * **INETNUM**:      (IPv4 address information)
 * **INET6NUM**:     (IPv6 address information)
@@ -82,14 +83,15 @@ The creation of Local Transforms is explained in the following section of the [M
 * **MNTNER**:       (Responsible maintainer of an object)
 * **ORGANISATION**: (Responsible organisation)
 
-`**HistoricalWHOISVersionsToObjectAttributes.py**`: this script will retrieve a limited set of attributes of a Historical WHOIS record of a RIPE Database object. Only the most relevant attributes will be fetched. _You can adjust this to your likings._
+**`HistoricalWHOISVersionsToObjectAttributes.py`**: this script will retrieve a limited set of attributes of a Historical WHOIS record of a RIPE Database object. Only the most relevant attributes will be fetched. _You can adjust this to your likings._
 
-Now create the following Local Transforms using the two scripts:
+Now create the following Local Transforms:
+
 **RIPE IP number to Historical WHOIS records**
-* Input: `IPv4 Address`
-* Command line: `<path to Python>` e.g. /usr/bin/python
-* Command parameters: `GetHistoricalWHOISVersions.py`
-* Working Directory: `<Maltego Local Transform directory>`
+* **Input**: `IPv4 Address`
+* **Command line**: `<path to Python>` e.g. /usr/bin/python
+* **Command parameters**: `GetHistoricalWHOISVersions.py`
+* **Working Directory**: `<Maltego Local Transform directory>`
 
 **RIPE AS number to Historical WHOIS records**
 o	Input: AS
