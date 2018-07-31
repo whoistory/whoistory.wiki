@@ -29,13 +29,26 @@ However, let me know if you've found bugs, have feature requests, or want to par
 # Installation & Configuration
 _Assumption: you have installed a recent version of Python and Maltego Classic._
 
-First of all, create four **new entities** in Maltego Classic:
-1. **Historical WHOIS record**: representing a specific version of a historical WHOIS record. It must have the following format: ``<object>,<version>``
+## 1. Create four **new entities** in Maltego Classic:
+**Historical WHOIS record**: representing a specific version of a historical WHOIS record. It must have the following format: `<object>,<version>`
 * The object itself has two different formats:
-* <internet resource number>
-* **Examples**: 198.0.0.2, 34.9.8.0/24, as1234, 2a02:a211:8880:2200:478:9f15:a81b:37d3, 
-* or,
-* ``<type:object-key>``
-* **Examples**: ``organisation:ORG-RIEN1-RIPE``, ``mntner: ALEXBAND-MNT``
-* **Name**: ripe.HistoricalWhoisRecord
-* “Historical WHOIS record” format examples: ``193.0.0.0,3`` ``organisation:ORG-RIEN1-RIPE,2``
+* `<internet resource number>`
+* **Examples**: `198.0.0.2` , `34.9.8.0/24` , `as1234` , `2a02:a211:8880:2200:478:9f15:a81b:37d3` , 
+* or, for **Organisation** or **Maintainer** objects:
+* `<type:object-key>`
+* **Examples**: `organisation:ORG-RIEN1-RIPE`, `mntner: MYCOMPANY-MNT`
+* **Name**: `ripe.HistoricalWhoisRecord`
+* “Historical WHOIS record” format examples: `193.0.0.0,3` , `organisation:ORG-RIEN1-RIPE,2`
+
+**Timestamp**: a free-form text field (string), representing the creation date/time of a historical WHOIS record for a specific object.
+* **Name**: `RIPENCC.Timestamp`
+* “Timestamp” format example: `2014-11-07T14:14:55`
+
+**WHOIS Maintainer**: a free-form text field (string), representing the unique ID of the maintainer of a specific WHOIS object.
+* **Name**: `RIPENCC.WHOISMaintainer`
+* “WHOIS Maintainer” format example: `MYCOMPANY-MNT`
+
+**WHOIS Handle**: a free-form text field (string), representing the unique ID of certain object attributes (admin-c, tech-c, abuse-c, notify) of a specific WHOIS object. These attributes are also referred to (in some cases) as: NIC handle.
+* **Name**: `RIPENCC.WHOISHandle`
+* “WHOIS Handle” format example: `MYTECH-C`
+
