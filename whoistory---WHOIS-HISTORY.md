@@ -69,13 +69,51 @@ From this repository, you will need at least:
 * `GetHistoricalWHOISVersions.py`
 * `HistoricalWHOISVersionsToObjectAttributes.py`
 
-## 3. Get the scripts for the transforms
-The creation of Custom Entities is explained in the following section of the [Maltego User Guide](https://docs.paterva.com/en/user-guide/ribbon-menu/transforms-tab/#local-transforms)
+Put these scripts in a dedicated directory for all your Maltego Local Transforms.
 
-`**GetHistoricalWHOISVersions.py**`: this transform will get historical WHOIS records (only the version numbers) for the following RIPE Database objects:
+## 3. Create the Local Transforms in Maltego Classic
+The creation of Local Transforms is explained in the following section of the [Maltego User Guide](https://docs.paterva.com/en/user-guide/ribbon-menu/transforms-tab/#local-transforms)
+
+`**GetHistoricalWHOISVersions.py**`: this script will get historical WHOIS records (only the version numbers) for the following RIPE Database objects:
 
 * **INETNUM**:      (IPv4 address information)
 * **INET6NUM**:     (IPv6 address information)
 * **AUT-NUM**:      (Autonomous System Number information)
 * **MNTNER**:       (Responsible maintainer of an object)
 * **ORGANISATION**: (Responsible organisation)
+
+`**HistoricalWHOISVersionsToObjectAttributes.py**`: this script will retrieve a limited set of attributes of a Historical WHOIS record of a RIPE Database object. Only the most relevant attributes will be fetched. _You can adjust this to your likings._
+
+Now create the following Local Transforms using the two scripts:
+**RIPE IP number to Historical WHOIS records**
+* Input: `IPv4 Address`
+* Command line: `<path to Python>` e.g. /usr/bin/python
+* Command parameters: `GetHistoricalWHOISVersions.py`
+* Working Directory: `<Maltego Local Transform directory>`
+
+**RIPE AS number to Historical WHOIS records**
+o	Input: AS
+o	Command line: <path to Python> e.g. /usr/bin/python
+o	Command parameters: GetHistoricalWHOISRecords.py AS
+o	Working Directory: <your working directory>
+•	RIPE WHOIS Organisation to Historical WHOIS records
+o	Input: WHOIS Organization
+o	Command line: <path to Python> e.g. /usr/bin/python
+o	Command parameters: GetHistoricalWHOISRecords.py ORG
+o	Working Directory: <your working directory>
+•	RIPE WHOIS Maintainer to Historical WHOIS records
+o	Input: WHOIS Maintainer (custom entity)
+o	Command line: <path to Python> e.g. /usr/bin/python
+o	Command parameters: GetHistoricalWHOISRecords.py MNT
+o	Working Directory: <your working directory>
+•	RIPE WHOIS Handle to Historical WHOIS records
+o	Input: WHOIS Handle (custom entity)
+o	Command line: <path to Python> e.g. /usr/bin/python
+o	Command parameters: GetHistoricalWHOISRecords.py MNT
+o	Working Directory: <your working directory>
+•	Historical WHOIS records to Objects [RIPE database only]
+o	Input: Historical WHOIS record (custom entity)
+o	Command line: <path to Python> e.g. /usr/bin/python
+o	Command parameters: HistoricalWHOISVersionsToObject.py
+o	Working Directory: <your working directory>
+
