@@ -22,12 +22,6 @@ But it should also work with other versions.
 * Clean up, improve current code
 * Add code to query APNIC and AFRINIC historical WHOIS records
 
-# Disclaimer
-
-I'm not a coder, so the code might need some improvements. 
-This code is part of an MSc project; it's not production grade, and there is currently no official support.
-However, let me know if you've found bugs, have feature requests, or want to participate in this small project.
-
 # Installation & Configuration
 _Assumption: you have installed a recent version of Python and Maltego Classic._
 
@@ -56,7 +50,7 @@ The creation of Custom Entities is explained in the following section of the [Ma
 * **Name**: `ripe.WHOISHandle`
 * “WHOIS Handle” format example: `MYTECH-C`
 
-**NB**: you can choose your own unique names for these new entities. Additionally, you will have to find an icon for each of these for entities.
+_**NB**: you can choose your own unique names for these new entities. Additionally, you will have to find an icon for each of these for entities._
 
 ## 2. Get the scripts for the transforms
 
@@ -65,7 +59,7 @@ Download for the Basic Python Library for Local Transform offered by Paterva:
 
 Extract: `MaltegoTransform.py`, _(not really needed, as it is also downloadable from the `whoistory` repository directly)_.
 
-From this repository, you will need at least:
+From this repository, you'll need:
 * `MaltegoTransform.py`
 * `GetHistoricalWHOISVersions.py`
 * `HistoricalWHOISVersionsToObjectAttributes.py`
@@ -122,3 +116,13 @@ Now create the following Local Transforms:
 * **Command parameters**: `HistoricalWHOISVersionsToObjectAttributes.py`
 * **Working Directory**: `<Maltego Local Transform directory>`
 
+# Other scripts
+
+This repository contains some other scripts that can be used for specific Maltego Local Transforms.
+`more to come`
+
+# Disclaimer
+
+I'm not a coder, so the code might need some improvements. 
+This code is part of an MSc project; it's not production grade, and there is currently no official support.
+However, let me know if you've found bugs, have feature requests, or want to participate in this small project.
