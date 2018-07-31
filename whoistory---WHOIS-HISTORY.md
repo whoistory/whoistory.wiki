@@ -72,9 +72,6 @@ From this repository, you will need at least:
 
 Put these scripts in a dedicated directory for all your Maltego Local Transforms.
 
-## 3. Create the Local Transforms in Maltego Classic
-The creation of Local Transforms is explained in the following section of the [Maltego User Guide](https://docs.paterva.com/en/user-guide/ribbon-menu/transforms-tab/#local-transforms)
-
 **`GetHistoricalWHOISVersions.py`**: this script will get historical WHOIS records (only the version numbers) for the following RIPE Database objects:
 
 * **INETNUM**:      (IPv4 address information)
@@ -84,6 +81,9 @@ The creation of Local Transforms is explained in the following section of the [M
 * **ORGANISATION**: (Responsible organisation)
 
 **`HistoricalWHOISVersionsToObjectAttributes.py`**: this script will retrieve a limited set of attributes of a Historical WHOIS record of a RIPE Database object. Only the most relevant attributes will be fetched. _You can adjust this to your likings._
+
+## 3. Create the Local Transforms in Maltego Classic
+The creation of Local Transforms is explained in the following section of the [Maltego User Guide](https://docs.paterva.com/en/user-guide/ribbon-menu/transforms-tab/#local-transforms)
 
 Now create the following Local Transforms:
 
