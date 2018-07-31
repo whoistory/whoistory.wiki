@@ -1,5 +1,5 @@
 # Introduction
-This repository contains some scripts that can be used as 'Maltego Local Transforms' for RIPE Historical WHOIS records.
+This `whoistory` repository contains some scripts that can be used as 'Maltego Local Transforms' for RIPE Historical WHOIS records.
 It aims to visualise relations between historical WHOIS objects and its attributes; it's just one more tool for security researchers and incident responder in their quest for attribution.
 
 # Prerequisites
