@@ -118,6 +118,25 @@ Now create the following Local Transforms:
 * **Command parameters**: `HistoricalWHOISVersionsToObjectAttributes.py`
 * **Working Directory**: `<Maltego Local Transform directory>`
 
+# How it looks
+
+1. All available historical WHOIS records for an AS number displayed in Maltego
+![Historical WHOIS records for an AS number](https://github.com/whoistory/whoistory/blob/master/images/asn1.jpg)
+
+2. All available historical WHOIS records for an AS number displayed in an alternative way. This happens when the tranform returns many same entity types.
+![Historical WHOIS records entity list in Maltego](https://github.com/whoistory/whoistory/blob/master/images/asn2.jpg)
+
+3. Using unique entity types for WHOIS object properties is beneficial when zooming out. You can find the properties you are interested in more easily this way.
+![Maltego display multiple custom WHOIS object property entities](https://github.com/whoistory/whoistory/blob/master/images/maltego-entity-types.jpg)
+
+4. When not using historical WHOIS records you might miss out on previous relations between objects. This is an example without historical WHOIS information.
+![Maltego WHOIS properties without historical WHOIS information](https://github.com/whoistory/whoistory/blob/master/images/maltego-without-historical-whois-transforms.jpg)
+
+5. The same WHOIS objects as in example (4), but now with historical WHOIS information added, shows a Maintainer handle and another WHOIS handle that these objects shared in the past.
+![Maltego view of WHOIS objects linked by historical WHOIS information](https://github.com/whoistory/whoistory/blob/master/images/maltego-with-historical-whois-transforms.jpg)
+
+NB: the IP addresses and AS numbers are blurred in these examples as they are just random examples, not linked to malicious activities.
+
 # Other scripts
 
 This repository contains some other scripts that can be used for specific Maltego Local Transforms.
