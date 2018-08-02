@@ -52,7 +52,7 @@ The creation of Custom Entities is explained in the following section of the [Ma
 * **Name**: `ripe.WHOISHandle`
 * “WHOIS Handle” format example: `MYTECH-C`
 
-_**NB**: you can choose your own unique names for these new entities. Additionally, you will have to find an icon for each of these for entities._
+_**NB**: you can choose your own unique names for these new entities. Additionally, you will have to create of find a descriptive icon for each of these four entities._
 
 ## 2. Get the scripts for the transforms
 
