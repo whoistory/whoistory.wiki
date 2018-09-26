@@ -144,6 +144,5 @@ This repository contains some other scripts that can be used for specific Malteg
 
 # Disclaimer
 
-I'm not a coder, so the code might need some improvements. 
-This code is part of an MSc project; it's not production grade, and there is currently no official support.
+This code is part of an MSc project; it's not production grade, and there is no official support.
 However, let me know if you've found bugs, have feature requests, or want to participate in this small project.
